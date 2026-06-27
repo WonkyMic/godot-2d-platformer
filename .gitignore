@@ -1,0 +1,13 @@
+# Godot-specific ignores
+.godot/
+*.translation
+
+# Exported projects
+/export/
+
+# Import cache
+*.import
+
+# OS-specific
+.DS_Store
+Thumbs.db

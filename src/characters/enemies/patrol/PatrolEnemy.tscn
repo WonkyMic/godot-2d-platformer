@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://patrol001"]
+
+[ext_resource type="Script" path="res://src/characters/enemies/patrol/PatrolEnemy.gd" id="1_patrol"]
+
+[sub_resource type="CapsuleShape2D" id="1_body"]
+radius = 12.0
+height = 28.0
+
+[sub_resource type="RectangleShape2D" id="2_hit"]
+size = Vector2(28.0, 32.0)
+
+[node name="PatrolEnemy" type="CharacterBody2D"]
+script = ExtResource("1_patrol")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1_body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("2_hit")
+
+; Raycasts for wall detection (point outward from sides, cast horizontally)
+[node name="WallDetectorLeft" type="RayCast2D" parent="."]
+target_position = Vector2(-20, 0)
+enabled = true
+
+[node name="WallDetectorRight" type="RayCast2D" parent="."]
+target_position = Vector2(20, 0)
+enabled = true
+
+; Raycasts for ledge detection (point down-forward from feet)
+[node name="LedgeDetectorLeft" type="RayCast2D" parent="."]
+position = Vector2(-14, 4)
+target_position = Vector2(0, 24)
+enabled = true
+
+[node name="LedgeDetectorRight" type="RayCast2D" parent="."]
+position = Vector2(14, 4)
+target_position = Vector2(0, 24)
+enabled = true

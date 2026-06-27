@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://coin001"]
+
+[ext_resource type="Script" path="res://src/world/objects/Coin.gd" id="1_coin"]
+
+[sub_resource type="CircleShape2D" id="1_shape"]
+radius = 8.0
+
+[node name="Coin" type="Area2D"]
+script = ExtResource("1_coin")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1_shape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; Animations: idle (spin), collect (scale up + fade out)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

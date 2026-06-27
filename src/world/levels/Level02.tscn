@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://lvl02"]
+
+[ext_resource type="Script" path="res://src/world/Level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://src/characters/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://src/characters/enemies/patrol/PatrolEnemy.tscn" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://src/world/objects/Coin.tscn" id="4_coin"]
+[ext_resource type="PackedScene" path="res://src/ui/HUD.tscn" id="5_hud"]
+
+[sub_resource type="RectangleShape2D" id="1_kill"]
+size = Vector2(4000.0, 32.0)
+
+[sub_resource type="RectangleShape2D" id="2_goal"]
+size = Vector2(64.0, 128.0)
+
+; ── Level 02 — extend this with TileMap-based design ──────────────────────────
+[node name="Level02" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(100, 300)
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="DeathZone" type="Area2D" parent="."]
+position = Vector2(0, 900)
+
+[node name="DeathZoneShape" type="CollisionShape2D" parent="DeathZone"]
+shape = SubResource("1_kill")
+
+[node name="GoalZone" type="Area2D" parent="."]
+
+[node name="GoalZoneShape" type="CollisionShape2D" parent="GoalZone"]
+shape = SubResource("2_goal")
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]

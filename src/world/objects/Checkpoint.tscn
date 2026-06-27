@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://chk001"]
+
+[ext_resource type="Script" path="res://src/world/objects/Checkpoint.gd" id="1_chk"]
+
+[sub_resource type="RectangleShape2D" id="1_shape"]
+size = Vector2(24.0, 48.0)
+
+[node name="Checkpoint" type="Area2D"]
+script = ExtResource("1_chk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1_shape")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; Animations: idle (flag wave), activate (flag raise + color change)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
